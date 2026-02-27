@@ -30,6 +30,8 @@ pub struct Config {
     pub theme: Option<String>,
     pub grafana_json: Option<PathBuf>,
     pub vars: Option<HashMap<String, String>>,
+    /// Skip TLS certificate verification (for self-signed certificates).
+    pub insecure_tls_skip_verify: Option<bool>,
 }
 
 impl Config {

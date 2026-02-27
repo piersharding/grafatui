@@ -483,7 +483,7 @@ mod tests {
 
     #[tokio::test]
     async fn test_empty_panels() {
-        let prom = prom::PromClient::new("http://localhost:9090".to_string());
+        let prom = prom::PromClient::new("http://localhost:9090".to_string(), false);
         let mut app = AppState::new(
             prom,
             Duration::from_secs(3600),

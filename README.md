@@ -140,6 +140,7 @@ grafatui [OPTIONS]
 | `--theme <NAME>` | UI theme | `default` |
 | `--refresh-rate <MS>` | Data fetch interval (milliseconds) | `1000` |
 | `--config <FILE>` | Custom config file path | - |
+| `--insecure-tls-skip-verify` | Skip TLS certificate verification (for self-signed certs). **Use only in trusted environments.** | `false` |
 
 Run `grafatui --help` for the full list of options.
 
@@ -153,6 +154,7 @@ refresh_rate = 1000
 time_range = "1h"
 theme = "dracula"
 grafana_json = "~/.config/grafatui/my-dashboard.json"
+insecure_tls_skip_verify = false   # set to true to accept self-signed certificates
 ```
 
 ### Examples

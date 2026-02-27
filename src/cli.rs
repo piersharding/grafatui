@@ -49,6 +49,11 @@ pub struct Args {
     #[arg(long, value_name = "FILE")]
     pub config: Option<PathBuf>,
 
+    /// Skip TLS certificate verification for HTTPS connections (e.g., self-signed certs).
+    /// WARNING: This disables security checks and should only be used in trusted environments.
+    #[arg(long, default_value_t = false)]
+    pub insecure_tls_skip_verify: bool,
+
     #[command(subcommand)]
     pub command: Option<Commands>,
 }

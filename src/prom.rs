@@ -36,12 +36,16 @@ pub struct PromClient {
 }
 
 impl PromClient {
-    pub fn new(base: String) -> Self {
-        let http = Client::builder()
+    pub fn new(base: String, insecure_tls: bool) -> Self {
+        let mut builder = Client::builder()
             .timeout(Duration::from_secs(10))
-            .connect_timeout(Duration::from_secs(5))
-            .build()
-            .unwrap_or_else(|e| {
+            .connect_timeout(Duration::from_secs(5));
+
+        if insecure_tls {
+            builder = builder.danger_accept_invalid_certs(true);
+        }
+
+        let http = builder.build().unwrap_or_else(|e| {
                 eprintln!(
                     "Warning: Failed to configure HTTP client with timeouts: {}",
                     e
@@ -217,7 +221,7 @@ mod tests {
 
     #[test]
     fn test_build_query_range_url() {
-        let client = PromClient::new("http://localhost:9090".to_string());
+        let client = PromClient::new("http://localhost:9090".to_string(), false);
         let expr = "up{job=\"node\"}";
         let start = 1600000000;
         let end = 1600003600;

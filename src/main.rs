@@ -75,6 +75,8 @@ async fn main() -> Result<()> {
         .or(config.prometheus_url)
         .unwrap_or_else(|| "http://localhost:9090".to_string());
 
+    let insecure_tls = args.insecure_tls_skip_verify || config.insecure_tls_skip_verify.unwrap_or(false);
+
     let range_str = args
         .range
         .or(config.time_range)
@@ -92,7 +94,7 @@ async fn main() -> Result<()> {
 
     let mut vars: HashMap<String, String> = HashMap::new();
 
-    let prom = prom::PromClient::new(prometheus_url);
+    let prom = prom::PromClient::new(prometheus_url, insecure_tls);
 
     // Build panels from Grafana import or simple queries.
     let (title, panels, skipped_panels) = if let Some(path) = args
