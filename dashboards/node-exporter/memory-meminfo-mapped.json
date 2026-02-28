@@ -1,0 +1,111 @@
+{
+  "title": "Memory: Shared, Slab & Vmalloc",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Memory Shared and Mapped",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Mapped_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Mapped - Used memory in mapped pages files which have been mapped, such as libraries"
+        },
+        {
+          "expr": "node_memory_Shmem_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Shmem - Used shared memory (shared between several processes, thus including RAM disks)"
+        },
+        {
+          "expr": "node_memory_ShmemHugePages_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "ShmemHugePages - Memory used by shared memory (shmem) and tmpfs allocated  with huge pages"
+        },
+        {
+          "expr": "node_memory_ShmemPmdMapped_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "ShmemPmdMapped - Amount of shared (shmem/tmpfs) memory backed by huge pages"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Slab",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_SUnreclaim_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "SUnreclaim - Part of Slab, that cannot be reclaimed on memory pressure"
+        },
+        {
+          "expr": "node_memory_SReclaimable_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "SReclaimable - Part of Slab, that might be reclaimed, such as caches"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Vmalloc",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_VmallocChunk_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "VmallocChunk - Largest contiguous block of vmalloc area which is free"
+        },
+        {
+          "expr": "node_memory_VmallocTotal_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "VmallocTotal - Total size of vmalloc memory area"
+        },
+        {
+          "expr": "node_memory_VmallocUsed_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "VmallocUsed - Amount of vmalloc area which is used"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Bounce",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Bounce_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Bounce - Memory used for block device bounce buffers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "Netstat: TCP Connections & State",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "TCP Connections",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_netstat_Tcp_CurrEstab{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "CurrEstab - TCP connections for which the current state is either ESTABLISHED or CLOSE- WAIT"
+        },
+        {
+          "expr": "node_netstat_Tcp_MaxConn{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "MaxConn - Limit on the total number of TCP connections the entity can support (Dynamic is \"-1\")"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "TCP SynCookie",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_TcpExt_SyncookiesFailed{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "SyncookiesFailed - Invalid SYN cookies received"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_SyncookiesRecv{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "SyncookiesRecv - SYN cookies received"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_SyncookiesSent{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "SyncookiesSent - SYN cookies sent"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "TCP Direct Transition",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_Tcp_ActiveOpens{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "ActiveOpens - TCP connections that have made a direct transition to the SYN-SENT state from the CLOSED state"
+        },
+        {
+          "expr": "irate(node_netstat_Tcp_PassiveOpens{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "PassiveOpens - TCP connections that have made a direct transition to the SYN-RCVD state from the LISTEN state"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "TCP Stat",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_tcp_connection_states{state=\"established\",instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "established - TCP sockets in established state"
+        },
+        {
+          "expr": "node_tcp_connection_states{state=\"fin_wait2\",instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "fin_wait2 - TCP sockets in fin_wait2 state"
+        },
+        {
+          "expr": "node_tcp_connection_states{state=\"listen\",instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "listen - TCP sockets in listen state"
+        },
+        {
+          "expr": "node_tcp_connection_states{state=\"time_wait\",instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "time_wait - TCP sockets in time_wait state"
+        }
+      ]
+    }
+  ]
+}

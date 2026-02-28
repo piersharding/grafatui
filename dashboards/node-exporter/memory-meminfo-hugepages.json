@@ -1,0 +1,107 @@
+{
+  "title": "Memory: Anonymous, Kernel & HugePages",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Memory Anonymous",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_AnonHugePages_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "AnonHugePages - Memory in anonymous huge pages"
+        },
+        {
+          "expr": "node_memory_AnonPages_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "AnonPages - Memory in user pages not backed by files"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Kernel / CPU",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_KernelStack_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "KernelStack - Kernel memory stack. This is not reclaimable"
+        },
+        {
+          "expr": "node_memory_Percpu_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "PerCPU - Per CPU memory allocated dynamically by loadable modules"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory HugePages Counter",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_HugePages_Free{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "HugePages_Free - Huge pages in the pool that are not yet allocated"
+        },
+        {
+          "expr": "node_memory_HugePages_Rsvd{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "HugePages_Rsvd - Huge pages for which a commitment to allocate from the pool has been made, but no allocation has yet been made"
+        },
+        {
+          "expr": "node_memory_HugePages_Surp{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "HugePages_Surp - Huge pages in the pool above the value in /proc/sys/vm/nr_hugepages"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory HugePages Size",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_HugePages_Total{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "HugePages - Total size of the pool of huge pages"
+        },
+        {
+          "expr": "node_memory_Hugepagesize_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Hugepagesize - Huge Page size"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Storage Filesystem Space & Inodes",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Filesystem space available",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_filesystem_avail_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+          "legendFormat": "{{mountpoint}} - Available"
+        },
+        {
+          "expr": "node_filesystem_free_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+          "legendFormat": "{{mountpoint}} - Free"
+        },
+        {
+          "expr": "node_filesystem_size_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+          "legendFormat": "{{mountpoint}} - Size"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "File Nodes Free",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_filesystem_files_free{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+          "legendFormat": "{{mountpoint}} - Free file nodes"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "File Descriptor",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_filefd_maximum{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Max open files"
+        },
+        {
+          "expr": "node_filefd_allocated{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Open files"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "File Nodes Size",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_filesystem_files{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+          "legendFormat": "{{mountpoint}} - File nodes total"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Network Traffic: Multicast, FIFO & Frame",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Network Traffic Multicast",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_network_receive_multicast_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Receive multicast"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Network Traffic Fifo",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_network_receive_fifo_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Receive fifo"
+        },
+        {
+          "expr": "irate(node_network_transmit_fifo_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Transmit fifo"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Network Traffic Frame",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_network_receive_frame_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Receive frame"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Network Traffic Carrier",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_network_transmit_carrier_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Statistic transmit_carrier"
+        }
+      ]
+    }
+  ]
+}

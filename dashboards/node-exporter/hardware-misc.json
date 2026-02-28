@@ -1,0 +1,91 @@
+{
+  "title": "Hardware Misc",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Hardware temperature monitor",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_hwmon_temp_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ chip_name }} {{ sensor }} temp"
+        },
+        {
+          "expr": "node_hwmon_temp_crit_alarm_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ chip_name }} {{ sensor }} Critical Alarm"
+        },
+        {
+          "expr": "node_hwmon_temp_crit_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ chip_name }} {{ sensor }} Critical"
+        },
+        {
+          "expr": "node_hwmon_temp_crit_hyst_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ chip_name }} {{ sensor }} Critical Historical"
+        },
+        {
+          "expr": "node_hwmon_temp_max_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ chip_name }} {{ sensor }} Max"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Throttle cooling device",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_cooling_device_cur_state{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Current {{ name }} in {{ type }}"
+        },
+        {
+          "expr": "node_cooling_device_max_state{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Max {{ name }} in {{ type }}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Power supply",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_power_supply_online{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ power_supply }} online"
+        }
+      ]
+    }
+  ]
+}

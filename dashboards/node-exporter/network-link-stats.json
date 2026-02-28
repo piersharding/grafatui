@@ -1,0 +1,91 @@
+{
+  "title": "Network Link: Collisions, Conntrack & ARP",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Network Traffic Colls",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_network_transmit_colls_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "{{device}} - Transmit colls"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "NF Conntrack",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_nf_conntrack_entries{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "NF conntrack entries"
+        },
+        {
+          "expr": "node_nf_conntrack_entries_limit{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "NF conntrack limit"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "ARP Entries",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_arp_entries{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ device }} - ARP entries"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "MTU",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_network_mtu_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ device }} - Bytes"
+        }
+      ]
+    }
+  ]
+}

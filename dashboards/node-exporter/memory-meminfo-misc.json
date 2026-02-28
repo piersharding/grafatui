@@ -1,0 +1,83 @@
+{
+  "title": "Memory: DirectMap, Unevictable & NFS",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Memory DirectMap",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_DirectMap1G_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "DirectMap1G - Amount of pages mapped as this size"
+        },
+        {
+          "expr": "node_memory_DirectMap2M_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "DirectMap2M - Amount of pages mapped as this size"
+        },
+        {
+          "expr": "node_memory_DirectMap4k_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "DirectMap4K - Amount of pages mapped as this size"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Unevictable and MLocked",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Unevictable_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Unevictable - Amount of unevictable memory that can't be swapped out for a variety of reasons"
+        },
+        {
+          "expr": "node_memory_Mlocked_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "MLocked - Size of pages locked to memory using the mlock() system call"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory NFS",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_NFS_Unstable_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "NFS Unstable - Memory in NFS pages sent to the server, but not yet committed to the storage"
+        }
+      ]
+    }
+  ]
+}

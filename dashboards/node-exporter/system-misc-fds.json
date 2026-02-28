@@ -1,0 +1,43 @@
+{
+  "title": "System File Descriptors",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "File Descriptors",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "process_max_fds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Maximum open file descriptors"
+        },
+        {
+          "expr": "process_open_fds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Open file descriptors"
+        }
+      ]
+    }
+  ]
+}

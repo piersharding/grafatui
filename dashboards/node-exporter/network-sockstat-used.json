@@ -1,0 +1,39 @@
+{
+  "title": "Network Sockstat: Total Used",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Sockstat Used",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_sockstat_sockets_used{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Sockets_used - Sockets currently in use"
+        }
+      ]
+    }
+  ]
+}

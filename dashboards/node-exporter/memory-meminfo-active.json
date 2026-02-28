@@ -1,0 +1,115 @@
+{
+  "title": "Memory: Active, Committed & Dirty",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Memory Active / Inactive",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Inactive_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Inactive - Memory which has been less recently used.  It is more eligible to be reclaimed for other purposes"
+        },
+        {
+          "expr": "node_memory_Active_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Active - Memory that has been used more recently and usually not reclaimed unless absolutely necessary"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Committed",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Committed_AS_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Committed_AS - Amount of memory presently allocated on the system"
+        },
+        {
+          "expr": "node_memory_CommitLimit_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "CommitLimit - Amount of  memory currently available to be allocated on the system"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Active / Inactive Detail",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Inactive_file_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Inactive_file - File-backed memory on inactive LRU list"
+        },
+        {
+          "expr": "node_memory_Inactive_anon_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Inactive_anon - Anonymous and swap cache on inactive LRU list, including tmpfs (shmem)"
+        },
+        {
+          "expr": "node_memory_Active_file_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Active_file - File-backed memory on active LRU list"
+        },
+        {
+          "expr": "node_memory_Active_anon_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Active_anon - Anonymous and swap cache on active least-recently-used (LRU) list, including tmpfs"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Writeback and Dirty",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_memory_Writeback_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Writeback - Memory which is actively being written back to disk"
+        },
+        {
+          "expr": "node_memory_WritebackTmp_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "WritebackTmp - Memory used by FUSE for temporary writeback buffers"
+        },
+        {
+          "expr": "node_memory_Dirty_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Dirty - Memory which is waiting to get written back to the disk"
+        }
+      ]
+    }
+  ]
+}

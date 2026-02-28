@@ -1,0 +1,103 @@
+{
+  "title": "System Timesync",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Time Synchronized Drift",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_timex_estimated_error_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Estimated error in seconds"
+        },
+        {
+          "expr": "node_timex_offset_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Time offset in between local system and reference clock"
+        },
+        {
+          "expr": "node_timex_maxerror_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Maximum error in seconds"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Time PLL Adjust",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_timex_loop_time_constant{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Phase-locked loop time adjust"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Time Synchronized Status",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_timex_sync_status{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Is clock synchronized to a reliable server (1 = yes, 0 = no)"
+        },
+        {
+          "expr": "node_timex_frequency_adjustment_ratio{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Local clock frequency adjustment"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Time Misc",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_timex_tick_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Seconds between clock ticks"
+        },
+        {
+          "expr": "node_timex_tai_offset_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "International Atomic Time (TAI) offset"
+        }
+      ]
+    }
+  ]
+}

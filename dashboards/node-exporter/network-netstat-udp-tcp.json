@@ -1,0 +1,139 @@
+{
+  "title": "Netstat: UDP & TCP Traffic",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "UDP In / Out",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_Udp_InDatagrams{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "InDatagrams - Datagrams received"
+        },
+        {
+          "expr": "irate(node_netstat_Udp_OutDatagrams{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "OutDatagrams - Datagrams sent"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "UDP Errors",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_Udp_InErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "InErrors - UDP Datagrams that could not be delivered to an application"
+        },
+        {
+          "expr": "irate(node_netstat_Udp_NoPorts{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "NoPorts - UDP Datagrams received on a port with no listener"
+        },
+        {
+          "expr": "irate(node_netstat_UdpLite_InErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "InErrors Lite - UDPLite Datagrams that could not be delivered to an application"
+        },
+        {
+          "expr": "irate(node_netstat_Udp_RcvbufErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "RcvbufErrors - UDP buffer errors received"
+        },
+        {
+          "expr": "irate(node_netstat_Udp_SndbufErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "SndbufErrors - UDP buffer errors send"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "TCP In / Out",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_Tcp_InSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "InSegs - Segments received, including those received in error. This count includes segments received on currently established connections"
+        },
+        {
+          "expr": "irate(node_netstat_Tcp_OutSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "OutSegs - Segments sent, including those on current connections but excluding those containing only retransmitted octets"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "TCP Errors",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_netstat_TcpExt_ListenOverflows{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "ListenOverflows - Times the listen queue of a socket overflowed"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_ListenDrops{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "ListenDrops - SYNs to LISTEN sockets ignored"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_TCPSynRetrans{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "TCPSynRetrans - SYN-SYN/ACK retransmits to break down retransmissions in SYN, fast/timeout retransmits"
+        },
+        {
+          "expr": "irate(node_netstat_Tcp_RetransSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "RetransSegs - Segments retransmitted - that is, the number of TCP segments transmitted containing one or more previously transmitted octets"
+        },
+        {
+          "expr": "irate(node_netstat_Tcp_InErrs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "InErrs - Segments received in error (e.g., bad TCP checksums)"
+        },
+        {
+          "expr": "irate(node_netstat_Tcp_OutRsts{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "OutRsts - Segments sent with RST flag"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_TCPRcvQDrop{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "TCPRcvQDrop - Packets meant to be queued in rcv queue but dropped because socket rcvbuf limit hit"
+        },
+        {
+          "expr": "irate(node_netstat_TcpExt_TCPOFOQueue{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "TCPOFOQueue - TCP layer receives an out of order packet and has enough memory to queue it"
+        }
+      ]
+    }
+  ]
+}

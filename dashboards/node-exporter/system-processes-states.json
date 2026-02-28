@@ -1,0 +1,103 @@
+{
+  "title": "System Process States & Memory",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Processes Status",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_procs_blocked{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Processes blocked waiting for I/O to complete"
+        },
+        {
+          "expr": "node_procs_running{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Processes in runnable state"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Processes State",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_processes_state{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{ state }}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Processes  Forks",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(node_forks_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "Processes forks second"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Processes Memory",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "irate(process_virtual_memory_bytes{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "Processes virtual memory size in bytes"
+        },
+        {
+          "expr": "process_resident_memory_max_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "Maximum amount of virtual memory available in bytes"
+        },
+        {
+          "expr": "irate(process_virtual_memory_bytes{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "Processes virtual memory size in bytes"
+        },
+        {
+          "expr": "irate(process_virtual_memory_max_bytes{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+          "legendFormat": "Maximum amount of virtual memory available in bytes"
+        }
+      ]
+    }
+  ]
+}

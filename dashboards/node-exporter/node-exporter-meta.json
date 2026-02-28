@@ -1,0 +1,59 @@
+{
+  "title": "Node Exporter Scrape Metrics",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Node Exporter Scrape Time",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_scrape_collector_duration_seconds{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{collector}} - Scrape duration"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Node Exporter Scrape",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_scrape_collector_success{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{collector}} - Scrape success"
+        },
+        {
+          "expr": "node_textfile_scrape_error{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "{{collector}} - Scrape textfile error (1 = true)"
+        }
+      ]
+    }
+  ]
+}

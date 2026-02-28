@@ -1,0 +1,123 @@
+{
+  "title": "Network Sockstat: TCP, UDP & Memory",
+  "templating": {
+    "list": [
+      {
+        "name": "job",
+        "current": {
+          "text": "node",
+          "value": "node"
+        }
+      },
+      {
+        "name": "node",
+        "current": {
+          "text": "localhost:9100",
+          "value": "localhost:9100"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Sockstat TCP",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_sockstat_TCP_alloc{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "TCP_alloc - Allocated sockets"
+        },
+        {
+          "expr": "node_sockstat_TCP_inuse{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "TCP_inuse - Tcp sockets currently in use"
+        },
+        {
+          "expr": "node_sockstat_TCP_mem{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "TCP_mem - Used memory for tcp"
+        },
+        {
+          "expr": "node_sockstat_TCP_orphan{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "TCP_orphan - Orphan sockets"
+        },
+        {
+          "expr": "node_sockstat_TCP_tw{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "TCP_tw - Sockets waiting close"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Sockstat UDP",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "node_sockstat_UDPLITE_inuse{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "UDPLITE_inuse - Udplite sockets currently in use"
+        },
+        {
+          "expr": "node_sockstat_UDP_inuse{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "UDP_inuse - Udp sockets currently in use"
+        },
+        {
+          "expr": "node_sockstat_UDP_mem{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "UDP_mem - Used memory for udp"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Sockstat FRAG / RAW",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_sockstat_FRAG_inuse{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "FRAG_inuse - Frag sockets currently in use"
+        },
+        {
+          "expr": "node_sockstat_RAW_inuse{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "RAW_inuse - Raw sockets currently in use"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Sockstat Memory Size",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "targets": [
+        {
+          "expr": "node_sockstat_TCP_mem_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "mem_bytes - TCP sockets in that state"
+        },
+        {
+          "expr": "node_sockstat_UDP_mem_bytes{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "mem_bytes - UDP sockets in that state"
+        },
+        {
+          "expr": "node_sockstat_FRAG_memory{instance=\"$node\",job=\"$job\"}",
+          "legendFormat": "FRAG_memory - Used memory for frag"
+        }
+      ]
+    }
+  ]
+}
