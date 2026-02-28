@@ -48,7 +48,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "OSD Hosts",
       "gridPos": {
         "x": 0,
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "AVG CPU Busy",
       "gridPos": {
         "x": 4,
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "AVG RAM Utilization",
       "gridPos": {
         "x": 8,
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Physical IOPS",
       "gridPos": {
         "x": 12,

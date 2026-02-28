@@ -47,7 +47,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Raw Capacity",
       "gridPos": {
         "x": 0,

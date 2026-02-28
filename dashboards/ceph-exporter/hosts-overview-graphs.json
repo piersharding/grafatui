@@ -48,7 +48,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "AVG Disk Utilization",
       "gridPos": {
         "x": 16,
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Network Load",
       "gridPos": {
         "x": 20,

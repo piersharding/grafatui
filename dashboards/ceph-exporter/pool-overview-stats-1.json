@@ -20,7 +20,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Pools",
       "gridPos": {
         "x": 0,
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Pools with Compression",
       "gridPos": {
         "x": 3,
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Total Raw Capacity",
       "gridPos": {
         "x": 6,
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Raw Capacity Consumed",
       "gridPos": {
         "x": 9,

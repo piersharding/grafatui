@@ -20,7 +20,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "OSD onode Hits Ratio",
       "gridPos": {
         "x": 20,

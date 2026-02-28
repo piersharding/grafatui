@@ -27,7 +27,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Capacity used",
       "gridPos": {
         "x": 0,
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Time till full",
       "gridPos": {
         "x": 7,

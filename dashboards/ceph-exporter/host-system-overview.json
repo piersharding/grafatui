@@ -27,7 +27,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "OSDs",
       "gridPos": {
         "x": 0,

@@ -20,7 +20,7 @@
   },
   "panels": [
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Logical Stored ",
       "gridPos": {
         "x": 12,
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Compression Savings",
       "gridPos": {
         "x": 15,
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Compression Eligibility",
       "gridPos": {
         "x": 18,
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "type": "singlestat",
+      "type": "stat",
       "title": "Compression Factor",
       "gridPos": {
         "x": 21,
