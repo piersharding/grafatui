@@ -1,0 +1,79 @@
+{
+  "title": "MultiCluster: OSD Latency",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "OSD Latency",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "1000*sum(increase(ceph_osd_op_r_latency_sum{job=\"$job\", datacentre=\"$datacentre\"}[1m]))/clamp_min(sum(increase(ceph_osd_op_r_latency_count{job=\"$job\", datacentre=\"$datacentre\"}[1m])),1)",
+          "legendFormat": "read"
+        },
+        {
+          "expr": "1000*sum(increase(ceph_osd_op_w_latency_sum{job=\"$job\", datacentre=\"$datacentre\"}[1m]))/clamp_min(sum(increase(ceph_osd_op_w_latency_count{job=\"$job\", datacentre=\"$datacentre\"}[1m])),1)",
+          "legendFormat": "write"
+        },
+        {
+          "expr": "1000*sum(increase(ceph_osd_op_rw_latency_sum{job=\"$job\", datacentre=\"$datacentre\"}[1m]))/clamp_min(sum(increase(ceph_osd_op_rw_latency_count{job=\"$job\", datacentre=\"$datacentre\"}[1m])),1)",
+          "legendFormat": "overwrite"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "OSD Apply Latency",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_osd_apply_latency_ms{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "OSD Commit Latency",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_osd_commit_latency_ms{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    }
+  ]
+}

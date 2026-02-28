@@ -1,0 +1,86 @@
+{
+  "title": "MultiCluster: Cluster State Stats",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Status",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "ceph_health_status{job=\"$job\", datacentre=\"$datacentre\"}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Monitors In Quorum",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_mon_quorum_status{job=\"$job\", datacentre=\"$datacentre\", datacentre=\"$datacentre\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Pools",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_pool_bytes_used{job=\"$job\", datacentre=\"$datacentre\", datacentre=\"$datacentre\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Cluster Capacity",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "ceph_cluster_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

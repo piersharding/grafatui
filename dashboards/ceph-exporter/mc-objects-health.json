@@ -1,0 +1,187 @@
+{
+  "title": "MultiCluster: Objects & PG Health",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Objects in the Cluster",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "ceph_cluster_total_objects{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Total"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Objects Unfound / Degraded / Misplaced",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "ceph_num_objects_unfound{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Unfound"
+        },
+        {
+          "expr": "ceph_num_objects_degraded{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Degraded"
+        },
+        {
+          "expr": "ceph_num_objects_misplaced{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Misplaced"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "PGs",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_pg_active{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Active"
+        },
+        {
+          "expr": "ceph_pg_clean{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Clean"
+        },
+        {
+          "expr": "ceph_pg_peering{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Peering"
+        },
+        {
+          "expr": "ceph_pg_degraded{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Degraded"
+        },
+        {
+          "expr": "ceph_pg_stale{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Stale"
+        },
+        {
+          "expr": "ceph_unclean_pgs{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Unclean"
+        },
+        {
+          "expr": "ceph_pg_undersized{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Undersized"
+        },
+        {
+          "expr": "ceph_pg_incomplete{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Incomplete"
+        },
+        {
+          "expr": "ceph_pg_forced_backfill{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Forced Backfill"
+        },
+        {
+          "expr": "ceph_pg_inconsistent{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Inconsistent"
+        },
+        {
+          "expr": "ceph_pg_forced_recovery{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Forced Recovery"
+        },
+        {
+          "expr": "ceph_pg_creating{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Creating"
+        },
+        {
+          "expr": "ceph_pg_wait_backfill{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Wait Backfill"
+        },
+        {
+          "expr": "ceph_pg_deep{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Deep"
+        },
+        {
+          "expr": "ceph_pg_scrubbing{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Scrubbing"
+        },
+        {
+          "expr": "ceph_pg_recovering{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Recovering"
+        },
+        {
+          "expr": "ceph_pg_repair{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Repair"
+        },
+        {
+          "expr": "ceph_pg_down{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Down"
+        },
+        {
+          "expr": "ceph_pg_peered{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Peered"
+        },
+        {
+          "expr": "ceph_pg_backfill{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Backfill"
+        },
+        {
+          "expr": "ceph_pg_remapped{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Remapped"
+        },
+        {
+          "expr": "ceph_pg_backfill_toofull{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Backfill Toofull"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Faulty PGs",
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "ceph_pg_degraded{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Degraded"
+        },
+        {
+          "expr": "ceph_pg_stale{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Stale"
+        },
+        {
+          "expr": "ceph_pg_undersized{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Undersized"
+        }
+      ]
+    }
+  ]
+}

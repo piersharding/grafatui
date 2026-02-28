@@ -1,0 +1,32 @@
+{
+  "title": "Elasticsearch: Thread Queue",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "elasticsearch",
+          "value": "elasticsearch"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Queue Count",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(elasticsearch_thread_pool_queue_count{cluster=~\"$cluster\", type!=\"management\"}) by (type)",
+          "legendFormat": "Type: {{type}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "MultiCluster: OSD State Counts",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "OSDs IN",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_osd_in{job=\"$job\", datacentre=\"$datacentre\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "OSDs OUT",
+      "gridPos": {
+        "x": 2,
+        "y": 0,
+        "w": 2,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_osd_up{job=\"$job\", datacentre=\"$datacentre\"}) - count(ceph_osd_in{job=\"$job\", datacentre=\"$datacentre\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "OSDs UP",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 2,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_osd_up{job=\"$job\", datacentre=\"$datacentre\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "OSDs DOWN",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 2,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_osd_up{job=\"$job\", datacentre=\"$datacentre\"} == 0) OR vector(0)",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

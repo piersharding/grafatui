@@ -1,0 +1,111 @@
+{
+  "title": "MultiCluster: Cluster Performance",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Capacity",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "ceph_cluster_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}-ceph_cluster_total_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Available"
+        },
+        {
+          "expr": "ceph_cluster_total_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Used"
+        },
+        {
+          "expr": "ceph_cluster_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "Total Capacity"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "IOPS",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(ceph_osd_op_r{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "read"
+        },
+        {
+          "expr": "sum(rate(ceph_osd_op_w{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "write"
+        },
+        {
+          "expr": "sum(rate(ceph_osd_op_rw{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "overwrite"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Throughput",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_osd_op_r_out_bytes{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "read"
+        },
+        {
+          "expr": "sum(irate(ceph_osd_op_w_in_bytes{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "write"
+        },
+        {
+          "expr": "sum(irate(ceph_osd_op_rw_in_bytes{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "overwrite"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Objects increase Hourly",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(ceph_cluster_total_objects{job=\"$job\", datacentre=\"$datacentre\"}[1h]))",
+          "legendFormat": "Objects"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "RBD: Image Detail",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "pool",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "image",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "IOPS",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rbd_write_ops{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])",
+          "legendFormat": "{{pool}} Write"
+        },
+        {
+          "expr": "rate(ceph_rbd_read_ops{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])",
+          "legendFormat": "{{pool}} Read"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Throughput",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rbd_write_bytes{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])",
+          "legendFormat": "{{pool}} Write"
+        },
+        {
+          "expr": "rate(ceph_rbd_read_bytes{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])",
+          "legendFormat": "{{pool}} Read"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Average Latency",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rbd_write_latency_sum{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval]) /\n  rate(ceph_rbd_write_latency_count{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])\n",
+          "legendFormat": "{{pool}} Write"
+        },
+        {
+          "expr": "rate(ceph_rbd_read_latency_sum{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval]) /\n  rate(ceph_rbd_read_latency_count{job=~\"$job\", datacentre=~\"$cluster\", pool=\"$pool\", image=\"$image\"}[$__rate_interval])\n",
+          "legendFormat": "{{pool}} Read"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "MultiCluster: RocksDB State",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "BlueFS Log Bytes",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_bluefs_log_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "RocksDB GET",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_rocksdb_get{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "GET"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "BlueFS DB %",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_bluefs_db_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}/ceph_bluefs_db_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}*100",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "BlueFS Slow DB %",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_bluefs_slow_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}/ceph_bluefs_slow_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}*100",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    }
+  ]
+}

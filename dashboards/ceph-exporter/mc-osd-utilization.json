@@ -1,0 +1,55 @@
+{
+  "title": "MultiCluster: OSD Utilization",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "OSD Storage Used",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_osd_stat_bytes_used{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "OSD Used %",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_osd_stat_bytes_used{job=\"$job\", datacentre=\"$datacentre\"}/ceph_osd_stat_bytes{job=\"$job\", datacentre=\"$datacentre\"}*100",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    }
+  ]
+}

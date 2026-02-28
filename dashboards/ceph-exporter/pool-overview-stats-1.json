@@ -1,0 +1,87 @@
+{
+  "title": "Pool Overview: Counts & Capacity",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "singlestat",
+      "title": "Pools",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Pools with Compression",
+      "gridPos": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", compression_mode!=\"none\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Total Raw Capacity",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Raw Capacity Consumed",
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_pool_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

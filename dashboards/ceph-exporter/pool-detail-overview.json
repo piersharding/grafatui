@@ -1,0 +1,98 @@
+{
+  "title": "Pool Detail: Capacity & IOPS",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "pool_name",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "singlestat",
+      "title": "Capacity used",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "(ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"} / (ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"} + ceph_pool_max_avail{job=~\"$job\", datacentre=~\"$cluster\"})) *\n  on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Time till full",
+      "gridPos": {
+        "x": 7,
+        "y": 0,
+        "w": 5,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "(ceph_pool_max_avail{job=~\"$job\", datacentre=~\"$cluster\"} / deriv(ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"}[6h])) *\n  on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"} > 0\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "$pool_name Object Ingress/Egress",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "deriv(ceph_pool_objects{job=~\"$job\", datacentre=~\"$cluster\"}[1m]) *\n  on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "Objects per second"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "$pool_name Client IOPS",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_pool_rd{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on(pool_id) group_left(instance,name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "reads"
+        },
+        {
+          "expr": "rate(ceph_pool_wr{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "writes"
+        }
+      ]
+    }
+  ]
+}

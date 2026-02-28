@@ -1,0 +1,99 @@
+{
+  "title": "MultiCluster: RGW State",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "RGW REQUEST",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_rgw_req{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "Req"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Cache Usage",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_rgw_cache_hit{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "Hit"
+        },
+        {
+          "expr": "sum(irate(ceph_rgw_cache_miss{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "Miss"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "RadosGW QPS",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_rgw_get{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "GET"
+        },
+        {
+          "expr": "sum(irate(ceph_rgw_put{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "PUT"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "RadosGW ThroughPut",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_rgw_get_b{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "GET"
+        },
+        {
+          "expr": "sum(irate(ceph_rgw_put_b{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "PUT"
+        }
+      ]
+    }
+  ]
+}

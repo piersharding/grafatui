@@ -1,0 +1,39 @@
+{
+  "title": "MultiCluster: Capacity Growth",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Capacity increase Hourly",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(ceph_cluster_total_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}[1h]))",
+          "legendFormat": "Capacity"
+        }
+      ]
+    }
+  ]
+}

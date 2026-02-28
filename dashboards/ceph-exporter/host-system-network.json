@@ -1,0 +1,86 @@
+{
+  "title": "Host: Network & Capacity",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "ceph_hosts",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Network drop rate",
+      "gridPos": {
+        "x": 21,
+        "y": 0,
+        "w": 3,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "rate(node_network_receive_drop{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval]) or\n  rate(node_network_receive_drop_total{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval])\n",
+          "legendFormat": "{{device}}.rx"
+        },
+        {
+          "expr": "rate(node_network_transmit_drop{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval]) or\n  rate(node_network_transmit_drop_total{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval])\n",
+          "legendFormat": "{{device}}.tx"
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Raw Capacity",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 3,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "sum(\n  ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} and\n    on (ceph_daemon) ceph_disk_occupation{job=~\"$job\", datacentre=~\"$cluster\", instance=~\"($ceph_hosts)([\\\\\\\\.:].*)?\"}\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Network error rate",
+      "gridPos": {
+        "x": 21,
+        "y": 5,
+        "w": 3,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "rate(node_network_receive_errs{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval]) or\n  rate(node_network_receive_errs_total{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval])\n",
+          "legendFormat": "{{device}}.rx"
+        },
+        {
+          "expr": "rate(node_network_transmit_errs{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval]) or\n  rate(node_network_transmit_errs_total{instance=~\"$ceph_hosts([\\\\\\\\.:].*)?\"}[$__rate_interval])\n",
+          "legendFormat": "{{device}}.tx"
+        }
+      ]
+    }
+  ]
+}

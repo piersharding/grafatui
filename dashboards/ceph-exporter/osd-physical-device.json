@@ -1,0 +1,106 @@
+{
+  "title": "OSD Device: Physical Disk Performance",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "osd",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Physical Device Latency for $osd",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "(\n  label_replace(\n    rate(node_disk_read_time_seconds_total{datacentre=~\"$cluster\"}[$__rate_interval]) /\n      rate(node_disk_reads_completed_total{datacentre=~\"$cluster\"}[$__rate_interval]),\n    \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n  ) and on (instance, device) label_replace(\n    label_replace(\n      ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"},\n      \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n    ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n  )\n)\n",
+          "legendFormat": "{{instance}}/{{device}} Reads"
+        },
+        {
+          "expr": "(\n  label_replace(\n    rate(node_disk_write_time_seconds_total{datacentre=~\"$cluster\"}[$__rate_interval]) /\n      rate(node_disk_writes_completed_total{datacentre=~\"$cluster\"}[$__rate_interval]),\n    \"instance\", \"$1\", \"instance\", \"([^:.]*).*\") and on (instance, device)\n    label_replace(\n      label_replace(\n        ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}, \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n      ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n    )\n  )\n",
+          "legendFormat": "{{instance}}/{{device}} Writes"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Physical Device R/W IOPS for $osd",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "label_replace(\n  rate(node_disk_writes_completed_total{datacentre=~\"$cluster\"}[$__rate_interval]),\n  \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n) and on (instance, device) label_replace(\n  label_replace(\n    ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"},\n    \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n  ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n)\n",
+          "legendFormat": "{{device}} on {{instance}} Writes"
+        },
+        {
+          "expr": "label_replace(\n  rate(node_disk_reads_completed_total{datacentre=~\"$cluster\"}[$__rate_interval]),\n  \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n) and on (instance, device) label_replace(\n  label_replace(\n    ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"},\n    \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n  ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n)\n",
+          "legendFormat": "{{device}} on {{instance}} Reads"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Physical Device R/W Bytes for $osd",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "label_replace(\n  rate(node_disk_read_bytes_total{datacentre=~\"$cluster\"}[$__rate_interval]), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n) and on (instance, device) label_replace(\n  label_replace(\n    ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"},\n    \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n  ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n)\n",
+          "legendFormat": "{{instance}} {{device}} Reads"
+        },
+        {
+          "expr": "label_replace(\n  rate(node_disk_written_bytes_total{datacentre=~\"$cluster\"}[$__rate_interval]), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n) and on (instance, device) label_replace(\n  label_replace(\n    ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"},\n    \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n  ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n)\n",
+          "legendFormat": "{{instance}} {{device}} Writes"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Physical Device Util% for $osd",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "label_replace(\n  rate(node_disk_io_time_seconds_total{datacentre=~\"$cluster\"}[$__rate_interval]),\n  \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n) and on (instance, device) label_replace(\n  label_replace(\n    ceph_disk_occupation_human{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}, \"device\", \"$1\", \"device\", \"/dev/(.*)\"\n  ), \"instance\", \"$1\", \"instance\", \"([^:.]*).*\"\n)\n",
+          "legendFormat": "{{device}} on {{instance}}"
+        }
+      ]
+    }
+  ]
+}

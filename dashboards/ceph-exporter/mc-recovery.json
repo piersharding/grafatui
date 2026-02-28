@@ -1,0 +1,39 @@
+{
+  "title": "MultiCluster: Recovery Operations",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Recovery Operations",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "sum(irate(ceph_osd_recovery_ops{job=\"$job\", datacentre=\"$datacentre\"}[$interval]))",
+          "legendFormat": "OPS"
+        }
+      ]
+    }
+  ]
+}

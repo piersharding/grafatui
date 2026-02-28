@@ -1,0 +1,59 @@
+{
+  "title": "OSDs Overview: Hits Ratio & R/W Profile",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "singlestat",
+      "title": "OSD onode Hits Ratio",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_bluestore_onode_hits{job=~\"$job\", datacentre=~\"$cluster\"}) / (\n  sum(ceph_bluestore_onode_hits{job=~\"$job\", datacentre=~\"$cluster\"}) +\n  sum(ceph_bluestore_onode_misses{job=~\"$job\", datacentre=~\"$cluster\"})\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Read/Write Profile",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "round(sum(rate(ceph_pool_rd{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Reads"
+        },
+        {
+          "expr": "round(sum(rate(ceph_pool_wr{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Writes"
+        }
+      ]
+    }
+  ]
+}

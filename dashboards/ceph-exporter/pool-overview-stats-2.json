@@ -1,0 +1,87 @@
+{
+  "title": "Pool Overview: Compression Stats",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "singlestat",
+      "title": "Logical Stored ",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Compression Savings",
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(\n  ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} -\n    ceph_pool_compress_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"}\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Compression Eligibility",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "(\n  sum(ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} > 0) /\n    sum(ceph_pool_stored_raw{job=~\"$job\", datacentre=~\"$cluster\"} and ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} > 0)\n) * 100\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "singlestat",
+      "title": "Compression Factor",
+      "gridPos": {
+        "x": 21,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum(\n  ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} > 0)\n    / sum(ceph_pool_compress_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"} > 0\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

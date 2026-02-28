@@ -1,0 +1,53 @@
+{
+  "title": "Elasticsearch: Unassigned Shards",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "elasticsearch",
+          "value": "elasticsearch"
+        }
+      },
+      {
+        "name": "instance",
+        "current": {
+          "text": "192.168.99.139:9114",
+          "value": "192.168.99.139:9114"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Unassigned Shards",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_unassigned_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Delayed Unassigned Shards",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_delayed_unassigned_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    }
+  ]
+}

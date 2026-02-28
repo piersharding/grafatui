@@ -1,0 +1,126 @@
+{
+  "title": "RGW: Instance Detail",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "rgw_servers",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "$rgw_servers GET/PUT Latencies",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum by (instance_id) (\n  rate(ceph_rgw_get_initial_lat_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    rate(ceph_rgw_get_initial_lat_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n) * on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "GET {{ceph_daemon}}"
+        },
+        {
+          "expr": "sum by (instance_id) (\n  rate(ceph_rgw_put_initial_lat_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    rate(ceph_rgw_put_initial_lat_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n) * on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "PUT {{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Bandwidth by HTTP Operation",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 7,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rgw_get_b{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "GETs {{ceph_daemon}}"
+        },
+        {
+          "expr": "rate(ceph_rgw_put_b{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon)\n  ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "PUTs {{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Request Breakdown",
+      "gridPos": {
+        "x": 13,
+        "y": 0,
+        "w": 7,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rgw_failed_req{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\",ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "Requests Failed {{ceph_daemon}}"
+        },
+        {
+          "expr": "rate(ceph_rgw_get{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "GETs {{ceph_daemon}}"
+        },
+        {
+          "expr": "rate(ceph_rgw_put{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "PUTs {{ceph_daemon}}"
+        },
+        {
+          "expr": "(\n  rate(ceph_rgw_req{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) -\n    (\n      rate(ceph_rgw_get{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n        rate(ceph_rgw_put{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    )\n) * on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "Other {{ceph_daemon}}"
+        }
+      ]
+    },
+    {
+      "type": "grafana-piechart-panel",
+      "title": "Workload Breakdown",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_rgw_failed_req{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "Failures {{ceph_daemon}}"
+        },
+        {
+          "expr": "rate(ceph_rgw_get{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "GETs {{ceph_daemon}}"
+        },
+        {
+          "expr": "rate(ceph_rgw_put{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n  on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "PUTs {{ceph_daemon}}"
+        },
+        {
+          "expr": "(\n  rate(ceph_rgw_req{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) -\n    (\n      rate(ceph_rgw_get{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n        rate(ceph_rgw_put{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    )\n) * on (instance_id) group_left (ceph_daemon)\n  ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$rgw_servers\"}\n",
+          "legendFormat": "Other (DELETE,LIST) {{ceph_daemon}}"
+        }
+      ]
+    }
+  ]
+}

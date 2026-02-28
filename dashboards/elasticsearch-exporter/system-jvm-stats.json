@@ -1,0 +1,80 @@
+{
+  "title": "Elasticsearch: JVM & Disk Stats",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "elasticsearch",
+          "value": "elasticsearch"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Avg. Used JVM Memory",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum (elasticsearch_jvm_memory_used_bytes{cluster=\"$cluster\"}) / sum (elasticsearch_jvm_memory_max_bytes{cluster=\"$cluster\"}) * 100",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Total Free JVM Memory",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum (elasticsearch_jvm_memory_max_bytes{cluster=\"$cluster\"}) - sum (elasticsearch_jvm_memory_used_bytes{cluster=\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Total Used JVM Memory",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "sum (elasticsearch_jvm_memory_used_bytes{cluster=\"$cluster\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Free Space on Block Device",
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_filesystem_data_free_bytes{cluster=\"$cluster\"}",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

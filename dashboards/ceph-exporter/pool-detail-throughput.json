@@ -1,0 +1,66 @@
+{
+  "title": "Pool Detail: Throughput & Objects",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "pool_name",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "$pool_name Client Throughput",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_pool_rd_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n  on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "reads"
+        },
+        {
+          "expr": "rate(ceph_pool_wr_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n  on(pool_id) group_left(instance,name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "writes"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "$pool_name Objects",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "ceph_pool_objects{job=~\"$job\", datacentre=~\"$cluster\"} *\n  on(pool_id) group_left(instance,name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", name=~\"$pool_name\"}\n",
+          "legendFormat": "Number of Objects"
+        }
+      ]
+    }
+  ]
+}

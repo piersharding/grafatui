@@ -1,0 +1,83 @@
+{
+  "title": "Elasticsearch: Active Shards",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "elasticsearch",
+          "value": "elasticsearch"
+        }
+      },
+      {
+        "name": "instance",
+        "current": {
+          "text": "192.168.99.139:9114",
+          "value": "192.168.99.139:9114"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Active Shards",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_active_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Active Primary Shards",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_active_primary_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Initializing Shards",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_initializing_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Relocating Shards",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "targets": [
+        {
+          "expr": "elasticsearch_cluster_health_relocating_shards{cluster=~\"$cluster\",instance=~\"$instance\"}"
+        }
+      ]
+    }
+  ]
+}

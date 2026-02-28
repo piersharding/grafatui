@@ -1,0 +1,138 @@
+{
+  "title": "Pool Overview: Performance",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "topk",
+        "current": {
+          "text": "15",
+          "value": "15"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "table",
+      "title": "Pool Overview",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "(\n  ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} /\n    ceph_pool_compress_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"} > 0\n) and on(pool_id) (\n  (\n    (ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} > 0) /\n      ceph_pool_stored_raw{job=~\"$job\", datacentre=~\"$cluster\"}\n  ) * 100 > 0.5\n)\n",
+          "legendFormat": "A"
+        },
+        {
+          "expr": "ceph_pool_max_avail{job=~\"$job\", datacentre=~\"$cluster\"} *\n  on(pool_id) group_left(name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}\n",
+          "legendFormat": "B"
+        },
+        {
+          "expr": "(\n  (ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} > 0) /\n    ceph_pool_stored_raw{job=~\"$job\", datacentre=~\"$cluster\"}\n) * 100\n",
+          "legendFormat": "C"
+        },
+        {
+          "expr": "ceph_pool_percent_used{job=~\"$job\", datacentre=~\"$cluster\"} *\n  on(pool_id) group_left(name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}\n",
+          "legendFormat": "D"
+        },
+        {
+          "expr": "ceph_pool_compress_under_bytes{job=~\"$job\", datacentre=~\"$cluster\"} -\n  ceph_pool_compress_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"} > 0\n",
+          "legendFormat": "E"
+        },
+        {
+          "expr": "delta(ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"}[5d])",
+          "legendFormat": "F"
+        },
+        {
+          "expr": "rate(ceph_pool_rd{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n  + rate(ceph_pool_wr{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n",
+          "legendFormat": "G"
+        },
+        {
+          "expr": "rate(ceph_pool_rd_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n  rate(ceph_pool_wr_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n",
+          "legendFormat": "H"
+        },
+        {
+          "expr": "ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}",
+          "legendFormat": "I"
+        },
+        {
+          "expr": "ceph_pool_stored{job=~\"$job\", datacentre=~\"$cluster\"} * on(pool_id) group_left ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}",
+          "legendFormat": "J"
+        },
+        {
+          "expr": "ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\", compression_mode!=\"none\"}",
+          "legendFormat": "K"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Top $topk Client IOPS by Pool",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "topk($topk,\n  round(\n    (\n      rate(ceph_pool_rd{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n        rate(ceph_pool_wr{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    ), 1\n  ) * on(pool_id) group_left(instance,name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"})\n",
+          "legendFormat": "{{name}} "
+        },
+        {
+          "expr": "topk($topk,\n  rate(ceph_pool_wr{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n    on(pool_id) group_left(instance,name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}\n)\n",
+          "legendFormat": "{{name}} - write"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Top $topk Client Bandwidth by Pool",
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "topk($topk,\n  (\n    rate(ceph_pool_rd_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n      rate(ceph_pool_wr_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n  ) * on(pool_id) group_left(instance, name) ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}\n)\n",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Pool Capacity Usage (RAW)",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "ceph_pool_bytes_used{job=~\"$job\", datacentre=~\"$cluster\"} * on(pool_id) group_right ceph_pool_metadata{job=~\"$job\", datacentre=~\"$cluster\"}",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "RGW: Sync Overview",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Replication (throughput) from Source Zone",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "sum by (source_zone) (rate(ceph_data_sync_from_zone_fetch_bytes_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "{{source_zone}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Replication (objects) from Source Zone",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "sum by (source_zone) (rate(ceph_data_sync_from_zone_fetch_bytes_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "{{source_zone}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Polling Request Latency from Source Zone",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "sum by (source_zone) (rate(ceph_data_sync_from_zone_poll_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "{{source_zone}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Unsuccessful Object Replications from Source Zone",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "sum by (source_zone) (rate(ceph_data_sync_from_zone_fetch_errors{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "{{source_zone}}"
+        }
+      ]
+    }
+  ]
+}

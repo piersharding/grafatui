@@ -1,0 +1,90 @@
+{
+  "title": "OSD Device: Logical Performance",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "osd",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "$osd Latency",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_osd_op_r_latency_sum{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval]) /\n  on (ceph_daemon) rate(ceph_osd_op_r_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n",
+          "legendFormat": "read"
+        },
+        {
+          "expr": "rate(ceph_osd_op_w_latency_sum{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval]) /\n  on (ceph_daemon) rate(ceph_osd_op_w_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n",
+          "legendFormat": "write"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "$osd R/W IOPS",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_osd_op_r{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval])",
+          "legendFormat": "Reads"
+        },
+        {
+          "expr": "rate(ceph_osd_op_w{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval])",
+          "legendFormat": "Writes"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "$osd R/W Bytes",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "rate(ceph_osd_op_r_out_bytes{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval])",
+          "legendFormat": "Read Bytes"
+        },
+        {
+          "expr": "rate(ceph_osd_op_w_in_bytes{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"$osd\"}[$__rate_interval])",
+          "legendFormat": "Write Bytes"
+        }
+      ]
+    }
+  ]
+}

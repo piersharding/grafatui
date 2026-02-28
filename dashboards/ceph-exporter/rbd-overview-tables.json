@@ -1,0 +1,55 @@
+{
+  "title": "RBD Overview: Top Throughput & Latency",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "table",
+      "title": "Highest Throughput",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "topk(10,\n  sort(\n    sum(\n      rate(ceph_rbd_read_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n        rate(ceph_rbd_write_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    ) by (pool, image, namespace)\n  )\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Highest Latency",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "topk(10,\n  sum(\n    rate(ceph_rbd_write_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n      clamp_min(rate(ceph_rbd_write_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]), 1) +\n      rate(ceph_rbd_read_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n      clamp_min(rate(ceph_rbd_read_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]), 1)\n  ) by (pool, image, namespace)\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

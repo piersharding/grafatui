@@ -1,0 +1,103 @@
+{
+  "title": "OSDs Overview: Latency",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "OSD Read Latencies",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "avg (\n  rate(ceph_osd_op_r_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    on (ceph_daemon) rate(ceph_osd_op_r_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) * 1000\n)\n",
+          "legendFormat": "AVG read"
+        },
+        {
+          "expr": "max(\n  rate(ceph_osd_op_r_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n  on (ceph_daemon) rate(ceph_osd_op_r_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) * 1000\n)\n",
+          "legendFormat": "MAX read"
+        },
+        {
+          "expr": "quantile(0.95,\n  (\n    rate(ceph_osd_op_r_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n      on (ceph_daemon) rate(ceph_osd_op_r_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n      * 1000\n  )\n)\n",
+          "legendFormat": "@95%ile"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Highest READ Latencies",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "topk(10,\n  (sort(\n    (\n      rate(ceph_osd_op_r_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n        on (ceph_daemon) rate(ceph_osd_op_r_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n        1000\n    )\n  ))\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "OSD Write Latencies",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "avg(\n  rate(ceph_osd_op_w_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    on (ceph_daemon) rate(ceph_osd_op_w_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    * 1000\n)\n",
+          "legendFormat": "AVG write"
+        },
+        {
+          "expr": "max(\n  rate(ceph_osd_op_w_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    on (ceph_daemon) rate(ceph_osd_op_w_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n    1000\n)\n",
+          "legendFormat": "MAX write"
+        },
+        {
+          "expr": "quantile(0.95, (\n  rate(ceph_osd_op_w_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    on (ceph_daemon) rate(ceph_osd_op_w_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n    1000\n))\n",
+          "legendFormat": "@95%ile write"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Highest WRITE Latencies",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "topk(10,\n  (sort(\n    (rate(ceph_osd_op_w_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n      on (ceph_daemon) rate(ceph_osd_op_w_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n      1000)\n  ))\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

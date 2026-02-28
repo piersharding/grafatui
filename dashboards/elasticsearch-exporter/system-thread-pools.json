@@ -1,0 +1,80 @@
+{
+  "title": "Elasticsearch: Thread Pools & CPU",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "elasticsearch",
+          "value": "elasticsearch"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Thread Pool Rejections",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(elasticsearch_thread_pool_rejected_count{cluster=~\"$cluster\", type!=\"management\"}[5m])",
+          "legendFormat": "{{ name }} {{ type }}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Thread Pools",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(elasticsearch_thread_pool_active_count{cluster=~\"$cluster\", type!=\"management\"}) by (type)",
+          "legendFormat": "Type: {{ type }}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Avg Heap in 15min",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "avg_over_time(elasticsearch_jvm_memory_used_bytes{area=\"heap\",cluster=~\"$cluster\"}[15m]) / elasticsearch_jvm_memory_max_bytes{area=\"heap\",cluster=~\"$cluster\"}",
+          "legendFormat": "{{ name }}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Avg. CPU Used by OS",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(elasticsearch_os_cpu_percent{cluster=\"$cluster\"})",
+          "legendFormat": "{{ mode }}"
+        }
+      ]
+    }
+  ]
+}

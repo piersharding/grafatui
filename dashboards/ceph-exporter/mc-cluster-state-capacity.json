@@ -1,0 +1,55 @@
+{
+  "title": "MultiCluster: Cluster Capacity",
+  "templating": {
+    "list": [
+      {
+        "name": "datacentre",
+        "current": {
+          "text": "stfc-dp-ska-monitor",
+          "value": "stfc-dp-ska-monitor"
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "ceph_cluster",
+          "value": "ceph_cluster"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Used Capacity",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "ceph_cluster_total_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "type": "gauge",
+      "title": "Used Capacity",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "expr": "ceph_cluster_total_used_bytes{job=\"$job\", datacentre=\"$datacentre\"}/ceph_cluster_total_bytes{job=\"$job\", datacentre=\"$datacentre\"}",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

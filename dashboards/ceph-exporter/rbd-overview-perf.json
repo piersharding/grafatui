@@ -1,0 +1,99 @@
+{
+  "title": "RBD Overview: Performance & Top IOPS",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "IOPS",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "round(sum(rate(ceph_rbd_write_ops{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Writes"
+        },
+        {
+          "expr": "round(sum(rate(ceph_rbd_read_ops{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Reads"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Throughput",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "round(sum(rate(ceph_rbd_write_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Write"
+        },
+        {
+          "expr": "round(sum(rate(ceph_rbd_read_bytes{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])))",
+          "legendFormat": "Read"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Average Latency",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "round(\n  sum(rate(ceph_rbd_write_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])) /\n    sum(rate(ceph_rbd_write_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))\n)\n",
+          "legendFormat": "Write"
+        },
+        {
+          "expr": "round(\n  sum(rate(ceph_rbd_read_latency_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])) /\n    sum(rate(ceph_rbd_read_latency_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))\n)\n",
+          "legendFormat": "Read"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Highest IOPS",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "topk(10,\n  (\n    sort((\n      rate(ceph_rbd_write_ops{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) +\n        on (image, pool, namespace) rate(ceph_rbd_read_ops{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval])\n    ))\n  )\n)\n",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ]
+}

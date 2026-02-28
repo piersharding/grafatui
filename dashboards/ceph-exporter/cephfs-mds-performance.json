@@ -1,0 +1,66 @@
+{
+  "title": "CephFS: MDS Performance",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "mds_servers",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "MDS Workload - $mds_servers",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(ceph_objecter_op_r{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"($mds_servers).*\"}[$__rate_interval]))",
+          "legendFormat": "Read Ops"
+        },
+        {
+          "expr": "sum(rate(ceph_objecter_op_w{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"($mds_servers).*\"}[$__rate_interval]))",
+          "legendFormat": "Write Ops"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Client Request Load - $mds_servers",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "expr": "ceph_mds_server_handle_client_request{job=~\"$job\", datacentre=~\"$cluster\", ceph_daemon=~\"($mds_servers).*\"}",
+          "legendFormat": "{{ceph_daemon}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "title": "OSDs Overview: Type & PG Distribution",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "grafana-piechart-panel",
+      "title": "OSD Types Summary",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "count by (device_class) (ceph_osd_metadata{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": "{{device_class}}"
+        }
+      ]
+    },
+    {
+      "type": "grafana-piechart-panel",
+      "title": "OSD Objectstore Types",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_bluefs_wal_total_bytes{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": "bluestore"
+        },
+        {
+          "expr": "absent(ceph_bluefs_wal_total_bytes{job=~\"$job\", datacentre=~\"$cluster\"}) * count(ceph_osd_metadata{job=~\"$job\", datacentre=~\"$cluster\"})",
+          "legendFormat": "filestore"
+        }
+      ]
+    },
+    {
+      "type": "grafana-piechart-panel",
+      "title": "OSD Size Summary",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} < 1099511627776)",
+          "legendFormat": "<1TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 1099511627776 < 2199023255552)",
+          "legendFormat": "<2TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 2199023255552 < 3298534883328)",
+          "legendFormat": "<3TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 3298534883328 < 4398046511104)",
+          "legendFormat": "<4TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 4398046511104 < 6597069766656)",
+          "legendFormat": "<6TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 6597069766656 < 8796093022208)",
+          "legendFormat": "<8TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 8796093022208 < 10995116277760)",
+          "legendFormat": "<10TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 10995116277760 < 13194139533312)",
+          "legendFormat": "<12TB"
+        },
+        {
+          "expr": "count(ceph_osd_stat_bytes{job=~\"$job\", datacentre=~\"$cluster\"} >= 13194139533312)",
+          "legendFormat": "<12TB+"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Distribution of PGs per OSD",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "ceph_osd_numpg{job=~\"$job\", datacentre=~\"$cluster\"}",
+          "legendFormat": "PGs per OSD"
+        }
+      ]
+    }
+  ]
+}

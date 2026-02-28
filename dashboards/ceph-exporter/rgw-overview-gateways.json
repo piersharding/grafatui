@@ -1,0 +1,95 @@
+{
+  "title": "RGW Overview: Gateway Latency & Requests",
+  "templating": {
+    "list": [
+      {
+        "name": "cluster",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "job",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Average GET/PUT Latencies by RGW Instance",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "label_replace(\n  rate(ceph_rgw_get_initial_lat_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    rate(ceph_rgw_get_initial_lat_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n    on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\"},\n  \"rgw_host\", \"$1\", \"ceph_daemon\", \"rgw.(.*)\"\n)\n",
+          "legendFormat": "GET {{rgw_host}}"
+        },
+        {
+          "expr": "label_replace(\n  rate(ceph_rgw_put_initial_lat_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    rate(ceph_rgw_put_initial_lat_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n    on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\"},\n  \"rgw_host\", \"$1\", \"ceph_daemon\", \"rgw.(.*)\"\n)\n",
+          "legendFormat": "PUT {{rgw_host}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Total Requests/sec by RGW Instance",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 7,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "sum by (rgw_host) (\n  label_replace(\n    rate(ceph_rgw_req{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n      on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\"},\n    \"rgw_host\", \"$1\", \"ceph_daemon\", \"rgw.(.*)\"\n  )\n)\n",
+          "legendFormat": "{{rgw_host}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "GET Latencies by RGW Instance",
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 6,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "label_replace(\n  rate(ceph_rgw_get_initial_lat_sum{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) /\n    rate(ceph_rgw_get_initial_lat_count{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]) *\n    on (instance_id) group_left (ceph_daemon) ceph_rgw_metadata{job=~\"$job\", datacentre=~\"$cluster\"},\n  \"rgw_host\", \"$1\", \"ceph_daemon\", \"rgw.(.*)\"\n)\n",
+          "legendFormat": "{{rgw_host}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Bandwidth Consumed by Type",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(ceph_rgw_get_b{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "GETs"
+        },
+        {
+          "expr": "sum(rate(ceph_rgw_put_b{job=~\"$job\", datacentre=~\"$cluster\"}[$__rate_interval]))",
+          "legendFormat": "PUTs"
+        }
+      ]
+    }
+  ]
+}
